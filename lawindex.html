@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>استبيان قانوني</title>
+
+  <style>
+
+    body{
+      margin:0;
+      padding:20px;
+      background:#f4f4f4;
+      font-family:Arial;
+    }
+
+    .container{
+      max-width:700px;
+      margin:auto;
+      background:#fff;
+      padding:25px;
+      border-radius:15px;
+      box-shadow:0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h1{
+      text-align:center;
+      color:#111;
+    }
+
+    p{
+      text-align:center;
+      color:#555;
+      line-height:1.8;
+    }
+
+    .question{
+      margin-top:30px;
+    }
+
+    .question h3{
+      margin-bottom:15px;
+      color:#222;
+    }
+
+    label{
+      display:block;
+      margin:10px 0;
+      cursor:pointer;
+    }
+
+    input[type="text"],
+    textarea,
+    select{
+
+      width:100%;
+      padding:12px;
+      margin-top:10px;
+      border-radius:10px;
+      border:1px solid #ccc;
+      font-size:15px;
+      box-sizing:border-box;
+    }
+
+    textarea{
+      resize:vertical;
+    }
+
+    .btn{
+      width:100%;
+      background:#25D366;
+      color:white;
+      border:none;
+      padding:15px;
+      margin-top:35px;
+      border-radius:12px;
+      font-size:18px;
+      cursor:pointer;
+    }
+
+    .btn:hover{
+      background:#1ebe5d;
+    }
+
+    .msg{
+      display:none;
+      margin-top:20px;
+      padding:15px;
+      background:#e9f9ef;
+      color:#107c41;
+      border-radius:10px;
+      text-align:center;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>⚖️ إيه اللي محتاجه فعلًا في المجال القانوني؟</h1>
+
+  <p>
+    بنحاول نقدم محتوى وكورسات قانونية تناسب احتياجاتكم الحقيقية
+  </p>
+
+  <form id="surveyForm">
+
+    <!-- السؤال الأول -->
+
+    <div class="question">
+
+      <h3>1- ما هي اهتماماتك القانونية؟</h3>
+
+      <label>
+        <input type="checkbox" name="interests" value="كتب قانونية">
+        كتب قانونية
+      </label>
+
+      <label>
+        <input type="checkbox" name="interests" value="شروحات وملخصات قانونية">
+        شروحات وملخصات قانونية
+      </label>
+
+      <label>
+        <input type="checkbox" name="interests" value="نماذج جاهزة">
+        نماذج جاهزة (صيغ - عقود - تحليل قضايا)
+      </label>
+
+      <label>
+        <input type="checkbox" name="interests" value="الترجمة والصياغة القانونية">
+        الترجمة والصياغة القانونية للعقود باللغة الإنجليزية
+      </label>
+
+      <input type="text" id="otherInterest"
+      placeholder="أخرى (اكتب ما تريده)">
+
+    </div>
+
+    <!-- السؤال الثاني -->
+
+    <div class="question">
+
+      <h3>2- هل مهتم بتعلم الترجمة والصياغة القانونية؟</h3>
+
+      <label>
+        <input type="radio" name="course" value="مهتم جدًا">
+        مهتم جدًا
+      </label>
+
+      <label>
+        <input type="radio" name="course" value="مهتم إلى حد ما">
+        مهتم إلى حد ما
+      </label>
+
+      <label>
+        <input type="radio" name="course" value="ما زلت أفكر">
+        ما زلت أفكر
+      </label>
+
+      <label>
+        <input type="radio" name="course" value="غير مهتم حاليًا">
+        غير مهتم حاليًا
+      </label>
+
+    </div>
+
+    <!-- السؤال الثالث -->
+
+    <div class="question">
+
+      <h3>3- ما السعر المناسب للكورس؟</h3>
+
+      <select id="price">
+
+        <option>200 جنيه</option>
+
+        <option>300 جنيه</option>
+
+        <option>400 جنيه</option>
+
+        <option>500 جنيه</option>
+
+        <option>سعر آخر يناسبني</option>
+
+      </select>
+
+      <input type="text"
+      id="customPrice"
+      placeholder="اكتب السعر المناسب">
+
+    </div>
+
+    <!-- السؤال الرابع -->
+
+    <div class="question">
+
+      <h3>4- ما الشكل المناسب للكورس؟</h3>
+
+      <textarea id="courseStyle"
+      rows="4"
+      placeholder="عدد المحاضرات - مدة الكورس - طريقة الشرح"></textarea>
+
+    </div>
+
+    <!-- السؤال الخامس -->
+
+    <div class="question">
+
+      <h3>5- ما هي وظيفتك؟</h3>
+
+      <select id="job">
+
+        <option>طالب</option>
+
+        <option>محامي</option>
+
+        <option>خريج حقوق</option>
+
+        <option>مترجم</option>
+
+        <option>أخرى</option>
+
+      </select>
+
+      <input type="text"
+      id="otherJob"
+      placeholder="اكتب وظيفتك">
+
+    </div>
+
+    <!-- السؤال السادس -->
+
+    <div class="question">
+
+      <h3>6- ما هي الفئة العمرية الخاصة بك؟</h3>
+
+      <select id="age">
+
+        <option>أقل من 18 سنة</option>
+
+        <option>من 18 إلى 22 سنة</option>
+
+        <option>من 23 إلى 30 سنة</option>
+
+        <option>من 31 إلى 40 سنة</option>
+
+        <option>أكثر من 40 سنة</option>
+
+      </select>
+
+    </div>
+
+    <!-- السؤال السابع -->
+
+    <div class="question">
+
+      <h3>7- أنت متابعنا من أي بلد؟</h3>
+
+      <select id="country">
+
+        <option>مصر</option>
+
+        <option>دولة أخرى</option>
+
+      </select>
+
+      <input type="text"
+      id="otherCountry"
+      placeholder="اكتب بلدك">
+
+    </div>
+
+    <!-- السؤال الثامن -->
+
+    <div class="question">
+
+      <h3>8- الاسم (اختياري)</h3>
+
+      <input type="text"
+      id="name"
+      placeholder="اكتب اسمك">
+
+    </div>
+
+    <button type="button"
+    class="btn"
+    onclick="submitForm()">
+
+      إرسال الاستبيان
+
+    </button>
+
+    <div class="msg" id="msg">
+
+      ✅ تم إرسال الاستبيان بنجاح
+
+    </div>
+
+  </form>
+
+</div>
+
+<script>
+
+async function submitForm(){
+
+  // جمع الاهتمامات
+
+  let interests = [];
+
+  document
+  .querySelectorAll('input[name="interests"]:checked')
+  .forEach((item)=>{
+
+    interests.push(item.value);
+
+  });
+
+  let otherInterest =
+  document.getElementById("otherInterest").value;
+
+  if(otherInterest !== ""){
+
+    interests.push(otherInterest);
+
+  }
+
+  // باقي البيانات
+
+  let course =
+  document.querySelector('input[name="course"]:checked')?.value || "";
+
+  let price =
+  document.getElementById("price").value;
+
+  let customPrice =
+  document.getElementById("customPrice").value;
+
+  let courseStyle =
+  document.getElementById("courseStyle").value;
+
+  let job =
+  document.getElementById("job").value;
+
+  let otherJob =
+  document.getElementById("otherJob").value;
+
+  let age =
+  document.getElementById("age").value;
+
+  let country =
+  document.getElementById("country").value;
+
+  let otherCountry =
+  document.getElementById("otherCountry").value;
+
+  let name =
+  document.getElementById("name").value;
+
+  // بيانات الإرسال
+
+  let data = {
+
+    interests: interests.join(" | "),
+
+    course: course,
+
+    price: price + " " + customPrice,
+
+    courseStyle: courseStyle,
+
+    job: job + " " + otherJob,
+
+    age: age,
+
+    country: country + " " + otherCountry,
+
+    name: name
+
+  };
+
+  // رابط Apps Script
+
+  let scriptURL =
+  "https://script.google.com/macros/s/AKfycbwUqN94bykueFySJRTJc1rUWTiy-5CjkzXgjGAff87ZXpW2z_X2JLGcnlIhV58QkbXR/exec";
+
+  // إرسال البيانات إلى Google Sheets
+
+  fetch(scriptURL, {
+
+    method: "POST",
+
+    mode: "no-cors",
+
+    headers: {
+
+      "Content-Type": "application/json"
+
+    },
+
+    body: JSON.stringify(data)
+
+  })
+
+  .then(()=>{
+
+    // رسالة نجاح
+
+    document.getElementById("msg").style.display = "block";
+
+    // واتساب
+
+    let message =
+`⚖️ استبيان قانوني جديد
+
+📚 الاهتمامات:
+${data.interests}
+
+🎓 الاهتمام بالكورس:
+${data.course}
+
+💰 السعر:
+${data.price}
+
+📖 شكل الكورس:
+${data.courseStyle}
+
+💼 الوظيفة:
+${data.job}
+
+🎂 العمر:
+${data.age}
+
+🌍 البلد:
+${data.country}
+
+👤 الاسم:
+${data.name}`;
+
+    // رقم واتساب
+
+    let phone =
+    "201024782420";
+
+    let whatsappURL =
+    `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappURL,"_blank");
+
+    // تنظيف الفورم
+
+    document.getElementById("surveyForm").reset();
+
+  })
+
+  .catch((error)=>{
+
+    alert("حدث خطأ أثناء الإرسال");
+
+    console.log(error);
+
+  });
+
+}
+
+</script>
+
+</body>
+
+</html>
